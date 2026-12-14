@@ -56,11 +56,17 @@ def kuyruk_sirasi_ve_yarim_kalmama():
     U.note = lambda m: None
     U.state.update({"offset": 0, "chat_id": 1})
 
+    started = threading.Event()
+    queued = threading.Event()
+    ara = []
+
     def yavas_ask(texts, source="Telegram"):
         with U.main_lock:
             U.active_runs["k"] = {"kind": "telegram", "zaman": U.now(), "is": "x"}
             islenen.append(list(texts))
-            time.sleep(2)
+            if len(islenen) == 1:
+                started.set()
+                queued.wait(10)
             U.active_runs.pop("k", None)
     U.ask = yavas_ask
     partiler = [[{"update_id": i, "message": {"chat": {"id": 1}, "message_id": i, "text": t}}]
@@ -68,7 +74,13 @@ def kuyruk_sirasi_ve_yarim_kalmama():
 
     def api(method, **kw):
         if method == "getUpdates":
-            time.sleep(0.4)
+            if len(partiler) == 2:
+                started.wait(10)
+            elif len(partiler) == 1:
+                # Snapshot the queue after the second update, before delivering the third.
+                ara.extend(json.loads(U.BEKLEYEN.read_text(encoding="utf-8")))
+            elif not partiler:
+                queued.set()
             if partiler:
                 return partiler.pop(0)
             time.sleep(3600)
@@ -77,10 +89,11 @@ def kuyruk_sirasi_ve_yarim_kalmama():
     U.message_text = lambda m: m["text"]
     threading.Thread(target=U.telegram_worker, daemon=True).start()
     threading.Thread(target=U.poll_telegram, daemon=True).start()
-    time.sleep(1)
-    ara = json.loads(U.BEKLEYEN.read_text(encoding="utf-8"))
+    assert queued.wait(10), "timed out waiting for all three updates"
     assert ara == ["ilk", "ikinci"], f"diskteki kuyruk: {ara}"
-    time.sleep(6)
+    deadline = time.monotonic() + 10
+    while U.BEKLEYEN.exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
     assert islenen == [["ilk"], ["ikinci", "üçüncü"]], f"işlenen: {islenen}"
     assert any(U.T("sürüyor", "Still on") in g for g in gonderilen), f"gönderilen: {gonderilen}"
     assert not U.BEKLEYEN.exists(), "kuyruk dosyası temizlenmedi"
