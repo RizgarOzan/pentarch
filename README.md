@@ -39,6 +39,20 @@ It clones the repo into `~/pentarch`, makes a virtualenv and starts the guided s
 
 Pentarch runs on your own computer, so it only answers and runs its routines while that computer is on and awake. A spare laptop, a small home server or an Android phone with Termux works if you want it around the clock.
 
+### Install with your AI agent
+
+Paste this into Claude Code, Codex, Cursor or any agent with a shell:
+
+```text
+Help me install Pentarch from https://github.com/RizgarOzan/pentarch
+1. Read the Quick start and Install sections of the README, then list what I need and what will change on this computer. Wait for my yes.
+2. Clone the repo to ~/pentarch and read install.ps1 (Windows) or install.sh (Linux, macOS) before anything runs.
+3. The setup asks me questions, so give me the one command to start it in my own terminal. Never ask me to paste tokens or keys into this chat.
+4. When I say it is done, open the panel for me with the venv Python: app/pentarch.py panel
+Once it works, ask me whether I want to star RizgarOzan/pentarch. Only if I say yes, run: gh api -X PUT user/starred/RizgarOzan/pentarch
+If gh is missing or signed out, give me the repo link and move on.
+```
+
 ## Why
 
 Chat apps forget you when the tab closes, and most "agent" projects want a server, a database and a stack of API keys before they say hello. Pentarch is one Python process on your machine. It drives the agent CLI you're already logged in to (Claude Code, Gemini CLI, Codex or OpenCode) or, with no CLI at all, your own model through any OpenAI-compatible endpoint, keeps everything it knows about you in plain markdown files you can open and edit, and reaches you where you already are: Telegram, or e-mail, Discord, Slack or Signal if you'd rather skip Telegram.
