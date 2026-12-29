@@ -1,0 +1,114 @@
+{
+  "runs": [
+    {
+      "id": "issue-41",
+      "source": "issue",
+      "title": "Investigate timeout",
+      "state": "completed",
+      "attempts": 2,
+      "next_at": 1001000
+    },
+    {
+      "id": "issue-42",
+      "source": "issue",
+      "title": "Unapproved request",
+      "state": "pending",
+      "attempts": 0,
+      "next_at": 0
+    },
+    {
+      "id": "ticket-17",
+      "source": "ticket",
+      "title": "Review duplicate report",
+      "state": "completed",
+      "attempts": 1,
+      "next_at": 1000000
+    },
+    {
+      "id": "ticket-18",
+      "source": "ticket",
+      "title": "Invalid adapter payload",
+      "state": "dead",
+      "attempts": 1,
+      "next_at": 1000000
+    }
+  ],
+  "tickets": [
+    {
+      "id": "issue-41",
+      "title": "Investigate timeout"
+    },
+    {
+      "id": "ticket-17",
+      "title": "Review duplicate report"
+    }
+  ],
+  "audit": [
+    {
+      "seq": 1,
+      "id": "issue-41",
+      "action": "received",
+      "at": 1000000
+    },
+    {
+      "seq": 2,
+      "id": "ticket-17",
+      "action": "received",
+      "at": 1000000
+    },
+    {
+      "seq": 3,
+      "id": "ticket-18",
+      "action": "received",
+      "at": 1000000
+    },
+    {
+      "seq": 4,
+      "id": "issue-42",
+      "action": "received",
+      "at": 1000000
+    },
+    {
+      "seq": 5,
+      "id": "issue-41",
+      "action": "approved",
+      "at": 1000000
+    },
+    {
+      "seq": 6,
+      "id": "ticket-17",
+      "action": "approved",
+      "at": 1000000
+    },
+    {
+      "seq": 7,
+      "id": "ticket-18",
+      "action": "approved",
+      "at": 1000000
+    },
+    {
+      "seq": 8,
+      "id": "issue-41",
+      "action": "retry: 429",
+      "at": 1000000
+    },
+    {
+      "seq": 9,
+      "id": "ticket-17",
+      "action": "ticket created",
+      "at": 1000000
+    },
+    {
+      "seq": 10,
+      "id": "ticket-18",
+      "action": "dead: invalid fixture",
+      "at": 1000000
+    },
+    {
+      "seq": 11,
+      "id": "issue-41",
+      "action": "ticket created",
+      "at": 1001000
+    }
+  ]
+}
