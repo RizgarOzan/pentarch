@@ -51,7 +51,7 @@ test('permanent failure dead letters; other fixture source completes',()=>fixtur
   send(db,event('a','permanent')); send(db,event('b',undefined,'ticket'));
   db.decide('a',true,now); db.decide('b',true,now);
   assert.equal(db.tick(now)?.state,'dead'); assert.equal(db.tick(now)?.state,'completed');
-  assert.equal(db.snapshot().tickets.length,1); assert.equal(db.snapshot().tickets[0].id,'b');
+  assert.deepEqual(db.snapshot().tickets.map(ticket => ticket.id), ['b']);
 }));
 test('approval replay and duplicate delivery after completion are harmless',()=>fixture(db=>{
   send(db); db.decide('a',true,now); db.tick(now);

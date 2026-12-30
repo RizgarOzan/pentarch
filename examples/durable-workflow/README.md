@@ -4,11 +4,19 @@ An isolated TypeScript integration lab for Pentarch, not an installed agent feat
 
 ## Run
 
-Requires Node 22.16+ with experimental built-in SQLite and TypeScript stripping. No npm packages. From this directory:
+Requires Node 22.16+ with experimental built-in SQLite and TypeScript stripping. Runtime and tests need no npm dependencies. From this directory, run
 
 ```sh
 node --experimental-strip-types --test workflow.test.ts
 node --experimental-strip-types demo.ts
+```
+
+For the same checks as CI, run the following from this directory. The lockfile pins the local TypeScript compiler and Node definitions. The strict check covers the workflow, tests and demo with `noUncheckedIndexedAccess` enabled.
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run typecheck
+npm test
 ```
 
 Open `demo.html` for the actual generated trace; inspect `demo-result.json` for raw evidence. The demo uses synthetic fixtures and an in-memory database; the tests use real temporary SQLite files.
@@ -19,7 +27,7 @@ Open `demo.html` for the actual generated trace; inspect `demo-result.json` for 
 
 One transaction records the mock ticket, run transition and audit entry. An injected exception rolls all three back. A retry is persisted and can resume after reopening the database; an event ID with a different body is rejected instead of silently reused. A rejected or pending run cannot execute. The test suite covers both sources, signature/timestamp, schema, duplicate delivery, approval replay, simulated 429, permanent failure and transaction rollback.
 
-Why SQLite? It gives an inexpensive single-machine transactional boundary without external infrastructure. A real external HTTP side effect cannot be in the same SQLite transaction: use a transactional outbox plus downstream idempotency keys and reconciliation. This prototype does not demonstrate cross-service exactly-once, a real GitHub/HTTP adapter, reviewer authentication, tenant isolation, true process-kill recovery, static type-checking, or a public deployment. Before wiring into Pentarch, add an authenticated reviewer boundary, explicit configuration and integration tests with existing approval code. Never expose this fixture as a production webhook.
+Why SQLite? It gives an inexpensive single-machine transactional boundary without external infrastructure. A real external HTTP side effect cannot be in the same SQLite transaction: use a transactional outbox plus downstream idempotency keys and reconciliation. This prototype does not demonstrate cross-service exactly-once, a real GitHub/HTTP adapter, reviewer authentication, tenant isolation, true process-kill recovery, or a public deployment. Before wiring into Pentarch, add an authenticated reviewer boundary, explicit configuration and integration tests with existing approval code. Never expose this fixture as a production webhook.
 
 ## Review / interview
 
