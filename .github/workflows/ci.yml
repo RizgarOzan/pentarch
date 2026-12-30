@@ -40,3 +40,19 @@ jobs:
       - name: Smoke test (runs as the non-root user, Node 26 present)
         run: |
           docker run --rm --entrypoint sh pentarch:ci -c 'id -u | grep -vx 0 && node --version | grep -q "^v26" && python --version'
+
+  durable-workflow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: examples/durable-workflow
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38  # v6
+        with:
+          node-version: "22.16.0"
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test

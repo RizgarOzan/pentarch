@@ -1,0 +1,13 @@
+{
+  "name": "durable-workflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test workflow.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.16.0",
+    "typescript": "5.8.3"
+  }
+}
